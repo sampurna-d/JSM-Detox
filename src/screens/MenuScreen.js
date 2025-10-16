@@ -18,6 +18,7 @@ export const MenuScreen = ({ navigation }) => {
           text="Build Your Own"
           buttonStyles={{ padding: 16 }}
           onPress={() => navigation.navigate('Build')}
+          testID="build-your-own-button"
         />
         {menuData.map(item => (
           <MenuItem key={item.id} item={item} handlePress={handlePress(item)} />

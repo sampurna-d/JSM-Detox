@@ -34,47 +34,50 @@ export const BuildScreen = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView>
+    <SafeAreaView testID="build-screen">
       <BannerImage url="https://pbs.twimg.com/profile_banners/1093412383/1619207896/1500x500" />
-      <View style={styles.section}>
+      <View style={styles.section} testID="available-toppings-section">
         <Text style={styles.heading}>Available toppings:</Text>
-        <View style={styles.row}>
+        <View style={styles.row} testID="available-toppings-list">
           {availableToppings.map((topping, idx) => (
             <TouchableOpacity
               key={`${topping}_${idx}`}
               style={styles.pillButton}
-              onPress={() => addTopping(topping)}>
+              onPress={() => addTopping(topping)}
+              testID={`topping-${topping.replace(/\s+/g, '-').toLowerCase()}`}>
               <Pill text={topping} />
             </TouchableOpacity>
           ))}
         </View>
       </View>
-      <View style={styles.section}>
+      <View style={styles.section} testID="selected-toppings-section">
         <Text style={styles.heading}>Selected Toppings</Text>
-        <View style={styles.row}>
+        <View style={styles.row} testID="selected-toppings-list">
           {selectedToppings.map((topping, idx) => (
             <TouchableOpacity
               key={`${topping}_${idx}`}
               style={styles.pillButton}
-              onPress={() => removeTopping(topping)}>
+              onPress={() => removeTopping(topping)}
+              testID={`selected-topping-${topping.replace(/\s+/g, '-').toLowerCase()}`}>
               <Pill text={topping} />
             </TouchableOpacity>
           ))}
         </View>
       </View>
-      <View style={styles.section}>
+      <View style={styles.section} testID="size-selection-section">
         <SizeMenu selectedSize={size} handleChange={setSize} />
       </View>
-      <View style={StyleSheet.flatten([styles.section, styles.row])}>
+      <View style={StyleSheet.flatten([styles.section, styles.row])} testID="total-section">
         <Text style={StyleSheet.flatten([styles.heading, styles.bigText])}>
           Total:{' '}
         </Text>
-        <Text style={styles.bigText}>${price}</Text>
+        <Text style={styles.bigText} testID="total-price">${price}</Text>
       </View>
-      <View style={styles.section}>
+      <View style={styles.section} testID="submit-order-section">
         <Button
           buttonStyles={styles.orderButton}
           text="Submit Order"
+          testID="submit-order-button"
           onPress={() => {
             dispatch({
               type: 'add',

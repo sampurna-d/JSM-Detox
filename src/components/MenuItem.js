@@ -3,7 +3,7 @@ import { Image, Text, View, StyleSheet } from 'react-native';
 import { Button } from './Button';
 
 export const MenuItem = ({ item, handlePress, children }) => (
-  <View style={styles.container}>
+  <View style={styles.container} testID={`menu-item-${item.id}`}>
     <View style={styles.row}>
       <View style={styles.imageContainer}>
         <Image style={styles.image} source={{ uri: item.image }} />
@@ -14,7 +14,7 @@ export const MenuItem = ({ item, handlePress, children }) => (
       </View>
     </View>
     {children}
-    {handlePress && <Button text="Order" onPress={handlePress} />}
+    {handlePress && <Button text="Order" onPress={handlePress} testID={`order-button-${item.id}`} />}
   </View>
 );
 

@@ -9,19 +9,19 @@ export const OrdersScreen = () => {
   } = useOrders();
 
   return (
-    <SafeAreaView style={styles.screen}>
-      <Text style={styles.header}>Orders</Text>
-      <ScrollView>
+    <SafeAreaView style={styles.screen} testID="orders-screen">
+      <Text style={styles.header} testID="orders-header">Orders</Text>
+      <ScrollView testID="orders-scroll-view">
         {orders.map(order => (
-          <View key={order.id} style={styles.order}>
+          <View key={order.id} style={styles.order} testID={`order-item-${order.id}`}>
             <View>
-              <Text style={styles.dateText}>Ordered: {order.date}</Text>
+              <Text style={styles.dateText} testID={`order-date-${order.id}`}>Ordered: {order.date}</Text>
             </View>
             <MenuItem item={order.item}>
               <View style={StyleSheet.flatten([styles.row, styles.space])}>
-                <Text style={styles.orderInfo}>Size: {order.size}</Text>
-                <Text style={styles.orderInfo}>Total: {order.total}</Text>
-                <Text style={styles.orderInfo}>Status: {order.status}</Text>
+                <Text style={styles.orderInfo} testID={`order-size-${order.id}`}>Size: {order.size}</Text>
+                <Text style={styles.orderInfo} testID={`order-total-${order.id}`}>Total: {order.total}</Text>
+                <Text style={styles.orderInfo} testID={`order-status-${order.id}`}>Status: {order.status}</Text>
               </View>
             </MenuItem>
           </View>

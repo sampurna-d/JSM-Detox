@@ -10,7 +10,7 @@ const MenuButton = ({ size, isSelected, onPress }) => {
     buttonTextStyles.push(styles.selected);
   }
   return (
-    <TouchableOpacity onPress={onPress} style={buttonStyles}>
+    <TouchableOpacity onPress={onPress} style={buttonStyles} testID={`size-${size.toLowerCase()}`}>
       <Text style={buttonTextStyles}>{size}</Text>
     </TouchableOpacity>
   );
